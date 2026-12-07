@@ -23,5 +23,17 @@ CREATE EXTERNAL DATA SOURCE CleanedFiles
     );
 END
 
-
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.external_data_sources
+    WHERE name = 'FormatFiles'
+)
+BEGIN
+CREATE EXTERNAL DATA SOURCE FormattingFiles
+    WITH (
+        TYPE = BLOB_STORAGE,
+        LOCATION = 'https://accdsfiles.blob.core.windows.net/formatting',
+        CREDENTIAL = BlobAccess
+    );
+END
 
