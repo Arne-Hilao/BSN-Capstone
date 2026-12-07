@@ -6,7 +6,7 @@ IF OBJECT_ID (N'dbo.DimBooks', N'U') IS NOT NULL
 
 BEGIN
     CREATE TABLE dbo.DimBooks(
-        item_code INT PRIMARY KEY,
+        call_number VARCHAR(32) PRIMARY KEY,
         title VARCHAR(64),
         category VARCHAR(32)
     );
@@ -19,22 +19,22 @@ IF OBJECT_ID (N'dbo.DimSystem', N'U') IS NOT NULL
 
 BEGIN
     CREATE TABLE dbo.DimSystem(
-        system_code VARCHAR(4) PRIMARY KEY,
-        system_name VARCHAR,
+        system_code VARCHAR(5) PRIMARY KEY,
+        system_name VARCHAR(32),
         municipalities INT
     );
 END
 
-IF OBJECT_ID (N'dbo.Dimboard', N'U') IS NOT NULL
+IF OBJECT_ID (N'dbo.DimBoard', N'U') IS NOT NULL
     BEGIN
         DROP TABLE dbo.DimBoard
     END
 
 BEGIN
-    CREATE TABLE dbo.Dimboard(
-        board_name VARCHAR PRIMARY KEY,
+    CREATE TABLE dbo.DimBoard(
+        board_name VARCHAR(32) PRIMARY KEY,
         local_population INT,
-        system_code VARCHAR
+        system_code VARCHAR(5)
     );
 END
 
@@ -50,32 +50,32 @@ BEGIN
     );
 END
 
-IF OBJECT_ID (N'dbo.FactBooktransactions', N'U') IS NOT NULL
+IF OBJECT_ID (N'dbo.FactBookTransactions', N'U') IS NOT NULL
     BEGIN
-        DROP TABLE dbo.FactBooktransactions
+        DROP TABLE dbo.FactBookTransactions
     END
     
 BEGIN
-    CREATE TABLE dbo.FactBooktransactions(
+    CREATE TABLE dbo.FactBookTransactions(
         transaction_number INT PRIMARY KEY,
-        transaction_date DATE,
-        system_code VARCHAR,
-        book_call_number VARCHAR,
-        book_yitle VARCHAR,
-        book_collection VARCHAR,
-        book_category VARCHAR
+        transaction_date DATE NOT NULL,
+        system_code VARCHAR(5) NOT NULL,
+        book_call_number VARCHAR(32) NOT NULL,
+        book_title VARCHAR(64),
+        book_collection VARCHAR(64),
+        book_category VARCHAR(64)
     );
 END
 
-IF OBJECT_ID (N'dbo.FactboardFinances', N'U') IS NOT NULL
+IF OBJECT_ID (N'dbo.FactBoardFinances', N'U') IS NOT NULL
     BEGIN
-        DROP TABLE dbo.FactboardFinances
+        DROP TABLE dbo.FactBoardFinances
     END
 
 BEGIN
-    CREATE TABLE dbo.FactboardFinances(
-        municipality VARCHAR,
-        financial_year DATE,
+    CREATE TABLE dbo.FactBoardFinances(
+        municipality VARCHAR(32) NOT NULL,
+        financial_year DATE NOT NULL,
         local_appropriation FLOAT,
         direct_payment_revenue FLOAT,
         total_local_appropriation FLOAT,
@@ -109,15 +109,15 @@ BEGIN
     );
 END
 
-IF OBJECT_ID (N'dbo.DimBooks', N'U') IS NOT NULL
+IF OBJECT_ID (N'dbo.FactSysFinances', N'U') IS NOT NULL
     BEGIN
-        DROP TABLE dbo.DimBooks
+        DROP TABLE dbo.FactSysFinances
     END
 
 BEGIN
     CREATE TABLE dbo.FactSysFinances(
-        system_code VARCHAR,
-        financial_year DATE,
+        system_code VARCHAR(5) NOT NULL,
+        financial_year DATE NOT NULL,
         local_appropriation FLOAT,
         provincial_grant FLOAT,
         other_government_income FLOAT,
@@ -146,22 +146,22 @@ BEGIN
     );
 END
 
-IF OBJECT_ID (N'dbo.FactboardOutputs', N'U') IS NOT NULL
+IF OBJECT_ID (N'dbo.FactBoardOutputs', N'U') IS NOT NULL
     BEGIN
-        DROP TABLE dbo.FactboardOutputs
+        DROP TABLE dbo.FactBoardOutputs
     END
 
 BEGIN
-    CREATE TABLE dbo.FactboardOutputs(
-        municipality VARCHAR,
+    CREATE TABLE dbo.FactBoardOutputs(
+        municipality VARCHAR(32) NOT NULL,
         local_population INT,
-        output_date DATE,
+        output_date DATE NOT NULL,
         service_points INT,
-        system_code VARCHAR,
+        system_code VARCHAR(5),
         school_housed INT,
         hours_open INT,
         employees INT,
-        staff_hours_yearly INT,
+        staff_hours_yearly FLOAT,
         fte_staff FLOAT,
         population_per_fte_staff FLOAT,
         volunteers INT,
@@ -225,8 +225,9 @@ IF OBJECT_ID (N'dbo.FactSysOutputs', N'U') IS NOT NULL
 
 BEGIN
     CREATE TABLE dbo.FactSysOutputs(
-        system_code VARCHAR,
-        output_date VARCHAR,
+        system_name VARCHAR(32) NOT NULL,
+        system_code VARCHAR(5) NOT NULL,
+        output_date DATE NOT NULL,
         member_municipalities INT,
         participating_library_boards INT,
         participating_service_points INT,
